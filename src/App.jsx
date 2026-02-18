@@ -1,15 +1,18 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import DefaultLayout from "./layouts/DefaultLayout";
+
 export default function App() {
   return (
-    <div className="py-4 container">
-      <div className="text-center">
-        <h1>Demo Vite & React</h1>
-        <p className="text-muted">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusandae
-          magni numquam nemo, iure sint quibusdam suscipit commodi rem adipisci
-          harum. Quo quidem molestias magni molestiae ullam eius rem corporis
-          obcaecati?
-        </p>
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route Component={DefaultLayout}>
+          <Route path="/" Component={HomePage} />
+          <Route path="/about-us" Component={AboutPage} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
